@@ -1,2 +1,6 @@
-def __repr__(self):
-    return f"EBook({self.title!r}, {self.author!r}, {self._size_mb})"
+from book import Book
+
+
+class EBook(Book):
+    def loan_days(self):
+        return 7

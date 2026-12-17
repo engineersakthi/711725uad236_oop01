@@ -1,2 +1,8 @@
-def __repr__(self):
-    return f"Book({self.title!r}, {self.author!r}, {self._copies})"
+from item import Item
+
+
+class Book(Item):
+    @classmethod
+    def from_line(cls, line):
+        title, author, copies = line.split(";")
+        return cls(title, author, int(copies))

@@ -1,12 +1,15 @@
-def __str__(self):
-    return self.describe()
+class Item:
+    def __init__(self, title, author, copies=3):
+        self.title = title
+        self.author = author
+        self._copies = copies
 
-def __eq__(self, other):
-    if not isinstance(other, Item):
-        return NotImplemented
+    def borrow(self):
+        if self._copies <= 0:
+            return False
 
-    return (
-        type(self) is type(other)
-        and self.title == other.title
-        and self.author == other.author
-    )
+        self._copies -= 1
+        return True
+
+    def loan_days(self):
+        return 14

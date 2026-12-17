@@ -1,8 +1,17 @@
-def __len__(self):
-    return len(self._items)
+def lend(self, title, member):
+    item = self.find(title)
 
-def __contains__(self, title):
-    return self.find(title) is not None
+    if item is None:
+        raise LibraryError(f"No book called {title}")
 
-def __iter__(self):
-    return iter(self._items)
+    if not member.can_borrow():
+        raise LimitReachedError(
+            f"{member.name} has reached the limit of {member.limit}"
+        )
+
+    if not item.borrow():
+        raise NotAvailableError(f"{title} is not available")
+
+    member.record(item)
+
+    return Loan(title, member.name, item.loan_days())
